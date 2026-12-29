@@ -18,4 +18,3 @@ docker compose exec blog npm run build    # test the build on Node 22, while it 
 docker compose down
 ```
 
-Pushing to `main` publishes the site to GitHub Pages.
