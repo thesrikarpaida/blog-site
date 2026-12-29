@@ -1,0 +1,141 @@
+---
+import { Font, Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<Font cssVariable="--font-hanken-grotesk" preload />
+		<style>
+			main {
+				width: 720px;
+			}
+			.intro {
+				margin-bottom: 3rem;
+			}
+			.intro h1 {
+				font-family: var(--font-hanken-grotesk);
+				font-size: 35px;
+				font-weight: 700;
+				margin-bottom: 1rem;
+			}
+			.intro p {
+				margin: 0;
+			}
+			.intro .label {
+				margin-bottom: 0.75rem;
+				color: rgb(var(--gray));
+				font-family: var(--font-paper-mono);
+				font-size: 0.8125rem;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+			}
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 2rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			ul li {
+				width: calc(50% - 1rem);
+			}
+			ul li * {
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			ul li:first-child {
+				width: 100%;
+				margin-bottom: 1rem;
+			}
+			ul li:first-child img {
+				width: 100%;
+			}
+			ul li:first-child .title {
+				font-size: 1.5rem;
+			}
+			ul li img {
+				margin-bottom: 0.5rem;
+				border-radius: 12px;
+			}
+			ul li a {
+				display: block;
+			}
+			.title {
+				margin: 0;
+				color: rgb(var(--black));
+				line-height: 1.35;
+			}
+			.date {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.875rem;
+			}
+			ul li a:hover h4,
+			ul li a:hover .date {
+				color: var(--accent);
+			}
+			ul a:hover img {
+				box-shadow: var(--box-shadow);
+			}
+			@media (max-width: 720px) {
+				ul {
+					gap: 1.5em;
+				}
+				ul li {
+					width: 100%;
+				}
+				ul li:first-child {
+					margin-bottom: 0;
+				}
+				ul li:first-child .title {
+					font-size: 1.375rem;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<p class="label">// the blog</p>
+				<h1>{SITE_DESCRIPTION}</h1>
+				<p>
+					I am Srikar Paida, a curious engineer who lives at the intersection of building and
+					breaking. I write software, break applications, and do CTFs. I love binary exploitation,
+					reverse engineering, and forensics.
+				</p>
+			</section>
+			<section>
+				<ul>
+					{posts.map((post) => (
+						<li>
+							<a href={`/${post.id}/`}>
+								{post.data.heroImage && (
+									<Image width={720} height={360} densities={[1, 1.5, 2]} src={post.data.heroImage} alt="" />
+								)}
+								<h4 class="title">{post.data.title}</h4>
+								<p class="date">
+									<FormattedDate date={post.data.pubDate} />
+								</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,13 @@
+services:
+  blog:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:4321:4321"
+    environment:
+      # File change events do not reach the container from a Windows drive.
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./astro.config.mjs:/app/astro.config.mjs:ro

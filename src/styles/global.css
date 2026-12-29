@@ -1,0 +1,182 @@
+/*
+  The CSS in this style tag is based off of Bear Blog's default CSS.
+  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
+  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+ */
+
+:root {
+	color-scheme: light;
+	--background: #f7f3ee;
+	--code-background: #fff;
+	--border: #dfdbd7;
+	--accent: #047857;
+	--black: 27, 26, 24;
+	--gray: 100, 95, 89;
+	--gray-dark: 63, 60, 56;
+	--box-shadow: 0 2px 8px rgba(var(--black), 12%);
+}
+/* data-theme is set by the script in BaseHead.astro and changed by ThemeToggle.astro. */
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--background: #020617;
+	--code-background: #0f172a;
+	--border: #1e293b;
+	--accent: #34d399;
+	/* The names describe the light theme: --black is the strongest text colour. */
+	--black: 241, 245, 249;
+	--gray: 148, 163, 184;
+	--gray-dark: 203, 213, 225;
+	--box-shadow: 0 2px 8px rgba(0, 0, 0, 50%);
+}
+body {
+	font-family: var(--font-inter);
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	background: var(--background);
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+	color: rgb(var(--gray-dark));
+	font-size: 16px;
+	line-height: 1.75;
+}
+main {
+	width: 720px;
+	max-width: calc(100% - 2em);
+	margin: auto;
+	padding: 3em 1em;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	margin: 0 0 0.5rem 0;
+	color: rgb(var(--black));
+	font-weight: 650;
+	letter-spacing: -0.015em;
+	line-height: 1.3;
+}
+h1 {
+	font-size: 2.25rem;
+}
+h2 {
+	font-size: 1.5rem;
+}
+h3 {
+	font-size: 1.25rem;
+}
+h4 {
+	font-size: 1.125rem;
+}
+h5 {
+	font-size: 1rem;
+}
+.prose h2 {
+	margin-top: 2.5rem;
+}
+.prose h3,
+.prose h4 {
+	margin-top: 2rem;
+}
+.prose a {
+	color: rgb(var(--black));
+	font-weight: 600;
+	text-decoration-color: var(--accent);
+	text-underline-offset: 3px;
+}
+.prose a:hover {
+	color: var(--accent);
+}
+strong,
+b {
+	font-weight: 700;
+}
+a {
+	color: var(--accent);
+}
+a:hover {
+	color: var(--accent);
+}
+p {
+	margin-bottom: 1em;
+}
+.prose p {
+	margin: 1.25em 0;
+}
+textarea {
+	width: 100%;
+	font-size: 16px;
+}
+input {
+	font-size: 16px;
+}
+table {
+	width: 100%;
+}
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px;
+}
+code,
+pre {
+	font-family: var(--font-paper-mono);
+	font-size: 0.875em;
+}
+code {
+	padding: 2px 6px;
+	background-color: rgba(var(--black), 6%);
+	border-radius: 6px;
+}
+pre {
+	margin: 0;
+	padding: 14px 16px;
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	line-height: 24px;
+}
+/* Code blocks. !important is needed because the highlighter sets inline styles. */
+.astro-code {
+	background-color: var(--code-background) !important;
+}
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+	color: var(--shiki-dark) !important;
+}
+pre > code {
+	all: unset;
+}
+blockquote {
+	border-left: 4px solid var(--accent);
+	padding: 0 0 0 20px;
+	margin: 1.5em 0;
+}
+hr {
+	border: none;
+	border-top: 1px solid var(--border);
+}
+@media (max-width: 720px) {
+	main {
+		padding: 1em;
+	}
+}
+
+.sr-only {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	position: absolute !important;
+	height: 1px;
+	width: 1px;
+	overflow: hidden;
+	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
+	clip: rect(1px 1px 1px 1px);
+	/* maybe deprecated but we need to support legacy browsers */
+	clip: rect(1px, 1px, 1px, 1px);
+	/* modern browsers, clip-path works inwards from each corner */
+	clip-path: inset(50%);
+	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
+	white-space: nowrap;
+}

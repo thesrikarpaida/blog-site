@@ -1,0 +1,84 @@
+{/* Adds a copy button to every code block on the page. */}
+<script>
+	const svg = (paths: string) =>
+		`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+	const icons = {
+		'Copy code': svg(
+			'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+		),
+		Copied: svg('<path d="M20 6 9 17l-5-5"/>'),
+		'Copy failed': svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+	};
+
+	function show(button: HTMLButtonElement, state: keyof typeof icons) {
+		button.innerHTML = icons[state];
+		button.title = state;
+		button.setAttribute('aria-label', state);
+	}
+
+	for (const pre of document.querySelectorAll<HTMLPreElement>('pre.astro-code')) {
+		// The button sits outside the <pre>, so it stays put when long lines scroll.
+		const block = document.createElement('div');
+		block.className = 'code-block';
+		pre.replaceWith(block);
+
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'copy-code';
+		show(button, 'Copy code');
+		block.append(pre, button);
+
+		let timer: number | undefined;
+		button.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(pre.innerText.trimEnd());
+				show(button, 'Copied');
+			} catch {
+				show(button, 'Copy failed');
+			}
+			clearTimeout(timer);
+			timer = window.setTimeout(() => show(button, 'Copy code'), 2000);
+		});
+	}
+</script>
+
+<style is:global>
+	pre.astro-code,
+	.code-block {
+		margin: 1.5em 0;
+	}
+	.code-block {
+		position: relative;
+	}
+	.code-block pre.astro-code {
+		margin: 0;
+	}
+	.copy-code {
+		position: absolute;
+		top: 9px;
+		right: 10px;
+		display: flex;
+		padding: 8px;
+		border: 0;
+		border-radius: 8px;
+		/* Solid, so long lines do not show through the icon. */
+		background: var(--code-background);
+		color: rgb(var(--gray));
+		cursor: pointer;
+		opacity: 0;
+		transition: opacity 0.15s ease;
+	}
+	.code-block:hover .copy-code,
+	.copy-code:focus-visible {
+		opacity: 1;
+	}
+	.copy-code:hover {
+		color: var(--accent);
+	}
+	/* Touch screens have no hover, so the button is always visible. */
+	@media (hover: none) {
+		.copy-code {
+			opacity: 1;
+		}
+	}
+</style>
